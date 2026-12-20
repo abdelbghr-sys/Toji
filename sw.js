@@ -1,6 +1,6 @@
 // Marlon : l'appli s'ouvre aussi sans réseau.
 // Réseau d'abord (une mise à jour arrive dès l'ouverture suivante), copie gardée sur l'appareil si le réseau ne répond pas en 3 s.
-const CACHE = 'marlon-mxw6slkp';
+const CACHE = 'marlon-mxw97t1j';
 const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'loup.webp', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
