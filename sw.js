@@ -1,6 +1,6 @@
 // Marlon : l'appli s'ouvre aussi sans réseau.
 // Réseau d'abord (une mise à jour arrive dès l'ouverture suivante), copie gardée sur l'appareil si le réseau ne répond pas en 3 s.
-const CACHE = 'marlon-mxw97t5q';
+const CACHE = 'marlon-mxwnuybv';
 const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'loup.webp', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
     (async () => {
       const cache = await caches.open(CACHE);
       const cached = await cache.match(e.request, { ignoreSearch: true });
-      const fresh = fetch(e.request.url, { cache: 'no-store' }).then(res => {
+      const fresh = fetch(e.request).then(res => {
         if (res.ok) cache.put(e.request, res.clone());
         return res;
       });
@@ -30,5 +30,25 @@ self.addEventListener('fetch', e => {
       fresh.catch(() => {});
       return Promise.race([fresh, new Promise(r => setTimeout(() => r(cached), 3000))]).catch(() => cached);
     })()
+  );
+});
+
+// Notifications : la base envoie un titre et un texte, on les affiche ; un appui ramène dans l'appli.
+self.addEventListener('push', e => {
+  let d = {};
+  try {
+    d = e.data ? e.data.json() : {};
+  } catch {
+    d = { body: e.data ? e.data.text() : '' };
+  }
+  e.waitUntil(self.registration.showNotification(d.title || 'Toji', { body: d.body || '', tag: d.tag || undefined, data: { url: './' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) if ('focus' in c) return c.focus();
+      return self.clients.openWindow('./');
+    })
   );
 });
