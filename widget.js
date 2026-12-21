@@ -9,6 +9,7 @@ const KEY = "sb_publishable_NVzI1VQbG-N91QDFYhfQwA_5-9jJNsE";
 // Une appli web de l'écran d'accueil ne s'ouvre pas par une adresse depuis un widget (essayé : webapp:// ne fait rien ici).
 // Le seul chemin connu passe par un raccourci de l'appli Raccourcis, nommé « Ouvrir Toji », qui ouvre webapp://…
 const APP = "shortcuts://run-shortcut?name=Ouvrir%20Toji";
+const VERSION = 3;
 const K_REFRESH = "toji.refresh";
 const K_ACCESS = "toji.access";
 const K_CACHE = "toji.cache";
@@ -347,6 +348,7 @@ if (config.runsInWidget) {
   if (ok) {
     const m = new Alert();
     m.title = "Toji";
+    m.message = "Version " + VERSION;
     m.addAction("Voir le grand widget");
     m.addAction("Voir le moyen");
     m.addAction("Voir le petit");
