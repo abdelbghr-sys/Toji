@@ -9,7 +9,7 @@ const KEY = "sb_publishable_NVzI1VQbG-N91QDFYhfQwA_5-9jJNsE";
 // Une appli web de l'écran d'accueil ne s'ouvre pas par une adresse depuis un widget (essayé : webapp:// ne fait rien ici).
 // Le seul chemin connu passe par un raccourci de l'appli Raccourcis, nommé « Ouvrir Toji », qui ouvre webapp://…
 const APP = "shortcuts://run-shortcut?name=Ouvrir%20Toji";
-const VERSION = 3;
+const VERSION = 4;
 const K_REFRESH = "toji.refresh";
 const K_ACCESS = "toji.access";
 const K_CACHE = "toji.cache";
@@ -150,22 +150,24 @@ function dayNow(data) {
 }
 function read(day) {
   const now = Date.now();
-  const done = day.slots.filter(s => s.ok);
-  const due = day.slots.filter(s => s.at <= now);
+  // Une prise sautée (sk) n'est ni faite ni en retard : elle sort simplement de la journée.
+  const live = day.slots.filter(s => !s.sk || s.ok);
+  const done = live.filter(s => s.ok);
+  const due = live.filter(s => s.at <= now);
   const late = due.filter(s => !s.ok).length;
   const kcal = Math.round(day.kcal || 0);
   const prot = Math.round(day.prot || 0);
   const target = day.target || 4000;
   let verdict = "Dans les temps";
   if (day.begins > now) verdict = "Ça commence demain";
-  else if (done.length === day.slots.length) verdict = "Journée bouclée";
+  else if (done.length === live.length) verdict = "Journée bouclée";
   else if (late === 1) verdict = "En retard d'un repas";
   else if (late > 1) verdict = "En retard de " + late + " repas";
   else if (done.length > due.length) verdict = "En avance";
   const leftK = Math.max(0, target - kcal);
   const leftP = Math.max(0, (day.pMin || 0) - prot);
   const rest = leftK === 0 && leftP === 0 ? "Cible atteinte" : "Reste " + fmt(leftK) + " kcal et " + leftP + " g de protéines";
-  return { kcal, prot, target, pMin: day.pMin || 0, done: done.length, total: day.slots.length, verdict, rest, pct: target ? Math.round((kcal / target) * 100) : 0, next: day.slots.filter(s => !s.ok) };
+  return { kcal, prot, target, pMin: day.pMin || 0, done: done.length, total: live.length, verdict, rest, pct: target ? Math.round((kcal / target) * 100) : 0, next: live.filter(s => !s.ok) };
 }
 function fmt(n) {
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
