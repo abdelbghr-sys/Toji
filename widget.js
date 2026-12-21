@@ -6,8 +6,9 @@
 
 const BASE = "https://tlemyzpzkekhmxahpbyx.supabase.co";
 const KEY = "sb_publishable_NVzI1VQbG-N91QDFYhfQwA_5-9jJNsE";
-// Adresse « webapp » : ouvre l'appli installée sur l'écran d'accueil au lieu d'un onglet Safari, là où iOS l'accepte.
-const APP = "webapp://abdelbghr-sys.github.io/Toji/";
+// Une appli web de l'écran d'accueil ne s'ouvre pas par une adresse depuis un widget (essayé : webapp:// ne fait rien ici).
+// Le seul chemin connu passe par un raccourci de l'appli Raccourcis, nommé « Ouvrir Toji », qui ouvre webapp://…
+const APP = "shortcuts://run-shortcut?name=Ouvrir%20Toji";
 const K_REFRESH = "toji.refresh";
 const K_ACCESS = "toji.access";
 const K_CACHE = "toji.cache";
