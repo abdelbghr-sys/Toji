@@ -6,7 +6,8 @@
 
 const BASE = "https://tlemyzpzkekhmxahpbyx.supabase.co";
 const KEY = "sb_publishable_NVzI1VQbG-N91QDFYhfQwA_5-9jJNsE";
-const APP = "https://abdelbghr-sys.github.io/Toji/";
+// Adresse « webapp » : ouvre l'appli installée sur l'écran d'accueil au lieu d'un onglet Safari, là où iOS l'accepte.
+const APP = "webapp://abdelbghr-sys.github.io/Toji/";
 const K_REFRESH = "toji.refresh";
 const K_ACCESS = "toji.access";
 const K_CACHE = "toji.cache";
